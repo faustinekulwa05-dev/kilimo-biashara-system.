@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.ev
+backend/.ev
+.env
+backend/.env
+*.pyc
+uploads/
+.vscode/

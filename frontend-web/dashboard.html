@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kilimo Biashara - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 
+           SIDEBAR (UPANDE WA KUSHOTO) - KAMA PICHA
+            */
+        #sidebar {
+            width: 260px;
+            background: #1a1a2e; /* Rangi nyeusi/bluu kama picha */
+            color: white;
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        /* PROFILE SECTION (PICHA YA JUU) */
+        #profileSection {
+            text-align: center;
+            padding: 0 20px 20px 20px;
+            border-bottom: 1px solid #2a2a4a;
+            margin-bottom: 20px;
+        }
+
+        #profileImage {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid #4caf50;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        #profileName {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        #profileRole {
+            font-size: 12px;
+            color: #9e9e9e;
+        }
+
+        /* MENU SECTION */
+        #sidebar h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #9e9e9e;
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+
+        #sidebar ul {
+            list-style: none;
+            flex: 1;
+        }
+
+        #sidebar ul li {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #e0e0e0;
+            border-left: 3px solid transparent;
+        }
+
+        #sidebar ul li:hover {
+            background: #2a2a4a;
+            color: white;
+            border-left: 3px solid #4caf50;
+        }
+
+        #sidebar ul li.active {
+            background: #2a2a4a;
+            color: white;
+            border-left: 3px solid #4caf50;
+            font-weight: bold;
+        }
+
+        /* LOGOUT BUTTON */
+        #logoutBtn {
+            margin: 20px;
+            padding: 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        #logoutBtn:hover {
+            background: #c0392b;
+        }
+
+        /* 
+           CONTENT AREA (UPANDE WA KULIA)
+            */
+        #contentArea {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        #dashboardTitle {
+            color: #1a1a2e;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        /* KADI (CARDS) KWA AJILI YA DATA */
+        .section {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: #1a1a2e;
+            font-size: 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f5f5f5;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background 0.3s;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background: #388e3c;
+        }
+
+        input {
+            padding: 10px;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+        <!-- PROFILE SECTION -->
+        <div id="profileSection">
+            <img id="profileImage" src="https://ui-avatars.com/api/?name=Admin&background=4caf50&color=fff&size=90" alt="Profile" />
+            <h3 id="profileName">Admin Mkuu</h3>
+            <p id="profileRole">Administrator</p>
+        </div>
+
+        <!-- MENU -->
+        <h1>Dashboard</h1>
+        <ul>
+            <li onclick="showSection('usersSection')" id="menuUsers">👥 Users</li>
+            <li onclick="showSection('contractsSection')" id="menuContracts">📄 Contracts</li>
+            <li onclick="showSection('groupsSection')" id="menuGroups">👨‍🌾 Farmer Groups</li>
+            <li onclick="showSection('membersSection')" id="menuMembers">👤 Group Members</li>
+            <li onclick="showSection('userGroupsSection')" id="menuUserGroups">🔗 User Groups</li>
+            
+        </ul>
+        
+
+        <h1>Operations</h1>
+        <ul>
+            <li onclick="showSection('harvestsSection')" id="menuHarvests">🌾 Harvests</li>
+            <li onclick="showSection('productsSection')" id="menuProducts">🏭 Processed Products</li>
+            <li onclick="showSection('escrowSection')" id="menuEscrow">💰 Escrow</li>
+            <li onclick="showSection('loansSection')" id="menuLoans">💰 Loans</li>
+            <li onclick="showSection('insuranceSection')" id="menuInsurance">🛡️ Insurance</li>
+            <li onclick="showSection('creditSection')" id="menuCredit">📊 Credit Score</li>
+            <li onclick="showSection('qrSection')" id="menuQR">📱 QR Code</li>
+            <li onclick="showSection('ordersSection')" id="menuOrders">📦 Orders</li>
+            <li onclick="showSection('notificationsSection')" id="menuNotifications">🔔 Notifications</li>
+            <li onclick="showSection('farmsSection')" id="menuFarms">🌍 Farms</li>
+            <li onclick="showSection('inspectionsSection')" id="menuInspections">🔍 Inspections</li>
+            <li onclick="showSection('inputLoansSection')" id="menuInputLoans">🌱 Input Loans</li>
+            <li onclick="showSection('reportsSection')" id="menuReports">📊 Reports</li>
+            <li onclick="showSection('pricesSection')" id="menuPrices">📈 Market Prices</li>
+            <li onclick="showSection('messagesSection')" id="menuMessages">💬 Messages</li>
+        </ul>
+
+        <button id="logoutBtn" onclick="logoutUser()">Toka (Logout)</button>
+    </div>
+ 
+    <!-- CONTENT AREA -->
+     <div id="contentArea">
+        <h1 id="dashboardTitle">🌱 Dashboard</h1>
+
+           <!-- STATISTICS CARDS -->
+     <div id="statsContainer" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px;">
+     <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #4caf50;">
+        <p style="color: #666; font-size: 14px;">Watumiaji</p>
+        <h2 id="statUsers" style="color: #1a1a2e; font-size: 28px;">0</h2>
+        <p style="color: #4caf50; font-size: 12px;">Jumla ya Watumiaji</p>
+    </div>
+
+    <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #2196f3;">
+        <p style="color: #666; font-size: 14px;">Vikundi</p>
+        <h2 id="statGroups" style="color: #1a1a2e; font-size: 28px;">0</h2>
+        <p style="color: #2196f3; font-size: 12px;">Vikundi vya Wakulima</p>
+    </div>
+
+    <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #ff9800;">
+        <p style="color: #666; font-size: 14px;">Mavuno</p>
+        <h2 id="statHarvests" style="color: #1a1a2e; font-size: 28px;">0</h2>
+        <p style="color: #ff9800; font-size: 12px;">Jumla ya Mavuno</p>
+    </div>
+
+    <div class="stat-card" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #9c27b0;">
+        <p style="color: #666; font-size: 14px;">Bidhaa</p>
+        <h2 id="statProducts" style="color: #1a1a2e; font-size: 28px;">0</h2>
+        <p style="color: #9c27b0; font-size: 12px;">Bidhaa Zilizosindikwa</p>
+    </div>
+</div>
+
+        
+      <!-- USERS -->
+        <div id="usersSection" class="section">
+            <h2>Watumiaji (Users)</h2>
+            <button onclick="loadUsers()">Pakia Watumiaji</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Jina la Kwanza</th>
+                        <th>Jina la Mwisho</th>
+                        <th>Namba ya Simu</th>
+                        <th>Role</th>
+                        <th>Wilaya</th>
+                    </tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+            </table>
+        </div>
+   
+        <!-- CONTRACTS -->
+        <div id="contractsSection" class="section">
+            <h2>Mikataba (Contracts)</h2>
+            <button onclick="loadContracts()">Pakia Mikataba</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Buyer ID</th>
+                        <th>Group ID</th>
+                        <th>Zao</th>
+                        <th>Kiasi (kg)</th>
+                        <th>Bei kwa kg</th>
+                        <th>Jumla</th>
+                        <th>Hali</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="contractsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- FARMER GROUPS -->
+        <div id="groupsSection" class="section">
+            <h2>Vikundi vya Wakulima (Farmer Groups)</h2>
+            <button onclick="loadGroups()">Pakia Vikundi</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Jina la Kikundi</th>
+                        <th>Wilaya</th>
+                        <th>Kata</th>
+                    </tr>
+                </thead>
+                <tbody id="groupsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- GROUP MEMBERS -->
+        <div id="membersSection" class="section">
+            <h2>Wanachama wa Kikundi (Group Members)</h2>
+            <input type="number" id="groupIdInput" placeholder="Weka Group ID" />
+            <button onclick="loadMembers()">Pakia Wanachama</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Jina la Kwanza</th>
+                        <th>Jina la Mwisho</th>
+                        <th>Namba ya Simu</th>
+                    </tr>
+                </thead>
+                <tbody id="membersBody"></tbody>
+            </table>
+        </div>
+
+        <!-- USER GROUPS -->
+        <div id="userGroupsSection" class="section">
+            <h2>Vikundi vya Mtu (User Groups)</h2>
+            <input type="number" id="userIdInput" placeholder="Weka User ID" />
+            <button onclick="loadUserGroups()">Pakia Vikundi vya Mtu</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Group ID</th>
+                        <th>Group Name</th>
+                        <th>District</th>
+                        <th>Ward</th>
+                    </tr>
+                </thead>
+                <tbody id="userGroupsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- HARVESTS -->
+        <div id="harvestsSection" class="section">
+            <h2>Mavuno (Harvests)</h2>
+            <button onclick="loadHarvests()">Pakia Mavuno</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Group ID</th>
+                        <th>Zao</th>
+                        <th>Kiasi (kg)</th>
+                        <th>Ubora</th>
+                        <th>Tarehe</th>
+                    </tr>
+                </thead>
+                <tbody id="harvestsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- PROCESSED PRODUCTS -->
+        <div id="productsSection" class="section">
+            <h2>Bidhaa Zilizosindikwa (Processed Products)</h2>
+            <button onclick="loadProducts()">Pakia Bidhaa</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Group ID</th>
+                        <th>Jina la Bidhaa</th>
+                        <th>Malighafi</th>
+                        <th>Kiasi</th>
+                        <th>Kipimo</th>
+                        <th>Tarehe</th>
+                        <th>Batch No</th>
+                    </tr>
+                </thead>
+                <tbody id="productsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- ESCROW -->
+        <div id="escrowSection" class="section">
+            <h2>Miamala ya Escrow (Escrow Transactions)</h2>
+            <button onclick="loadEscrowTransactions()">Pakia Miamala</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Contract ID</th>
+                        <th>Kiasi</th>
+                        <th>Aina</th>
+                        <th>Hali</th>
+                        <th>Tarehe</th>
+                    </tr>
+                </thead>
+                <tbody id="escrowBody"></tbody>
+            </table>
+        </div>
+    
+       <!-- LOANS -->
+    <div id="loansSection" class="section">
+       <h2>Mikopo (Loans)</h2>
+       <button onclick="loadLoans()">Pakia Mikopo</button>
+       <table>
+         <thead>
+             <tr>
+                <th>ID</th>
+                <th>Group ID</th>
+                <th>Kiasi</th>
+                <th>Riba (%)</th>
+                <th>Muda (Miezi)</th>
+                <th>Hali</th>
+                <th>Tarehe</th>
+                <th>Action</th>
+             </tr>
+        </thead>
+        <tbody id="loansBody"></tbody>
+       </table>
+    </div>
+
+    <!-- INPUT LOANS -->
+<div id="inputLoansSection" class="section">
+    <h2>Mikopo ya Pembejeo (Input Loans)</h2>
+    <button onclick="loadInputLoans()">Pakia Mikopo ya Pembejeo</button>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Group ID</th>
+                <th>Aina ya Pembejeo</th>
+                <th>Kiasi</th>
+                <th>Kipimo</th>
+                <th>Gharama</th>
+                <th>Hali</th>
+                <th>Tarehe</th>
+                 <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="inputLoansBody"></tbody>
+    </table>
+</div>
+
+<!-- REPORTS -->
+<div id="reportsSection" class="section">
+    <h2>Ripoti (Reports)</h2>
+    <button onclick="loadHarvestReport()">Ripoti ya Mavuno</button>
+    <button onclick="loadLoanReport()">Ripoti ya Mikopo</button>
+    <button onclick="loadEscrowReport()">Ripoti ya Escrow</button>
+    <button onclick="loadProductReport()">Ripoti ya Bidhaa</button>
+    <button onclick="loadGroupReport()">Ripoti ya Vikundi</button>
+    <div id="reportResult" style="margin-top: 20px;"></div>
+</div>
+
+<!-- MARKET PRICES -->
+<!-- MARKET PRICES -->
+<div id="pricesSection" class="section">
+    <h2>Bei za Soko (Market Prices)</h2>
+    
+    <!-- FOMU YA KUWEKA BEI (ADMIN PEKEE) -->
+    <div id="setPriceForm" style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+        <h3>➕ Weka Bei Mpya</h3>
+        <input type="text" id="priceCropType" placeholder="Zao (mfano: Alizeti)" />
+        <input type="number" id="pricePerKg" placeholder="Bei kwa kg" />
+        <input type="text" id="priceLocation" placeholder="Soko (mfano: Kilombero)" />
+        <button onclick="setPrice()">Weka Bei</button>
+    </div>
+    
+    <button onclick="loadPrices()">Pakia Bei</button>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Zao</th>
+                <th>Bei kwa kg</th>
+                <th>Soko</th>
+                <th>Tarehe</th>
+            </tr>
+        </thead>
+        <tbody id="pricesBody"></tbody>
+    </table>
+</div>
+
+    <!-- INSURANCE -->
+    <div id="insuranceSection" class="section">
+      <h2>Bima ya Mazao (Crop Insurance)</h2>
+      <button onclick="loadInsurance()">Pakia Bima</button>
+       <table>
+          <thead>
+              <tr>
+                   <th>ID</th>
+                   <th>Group ID</th>
+                   <th>Zao</th>
+                   <th>Eneo (Hektari)</th>
+                   <th>Kiasi cha Bima</th>
+                   <th>Premium</th>
+                   <th>Hali</th>
+                   <th>Tarehe ya Kuanza</th>
+                   <th>Tarehe ya Mwisho</th>
+                </tr>
+               </thead>
+        <tbody id="insuranceBody"></tbody>
+     </table>
+    </div>
+
+    <!-- FARMS -->
+<div id="farmsSection" class="section">
+    <h2>Mashamba (Farms)</h2>
+    <button onclick="loadFarms()">Pakia Mashamba</button>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Zao</th>
+                <th>Eneo (Hektari)</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Tarehe</th>
+            </tr>
+        </thead>
+        <tbody id="farmsBody"></tbody>
+    </table>
+</div>
+
+
+<!-- FARM INSPECTIONS -->
+<div id="inspectionsSection" class="section">
+    <h2>Ukaguzi wa Mashamba (Farm Inspections)</h2>
+    <input type="number" id="inspectionFarmId" placeholder="Weka Farm ID" />
+    <button onclick="loadInspections()">Pakia Ukaguzi</button>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Farm ID</th>
+                <th>Officer ID</th>
+                <th>Tarehe</th>
+                <th>Makadirio (kg)</th>
+                <th>Picha</th>
+                <th>Maelezo</th>
+            </tr>
+        </thead>
+        <tbody id="inspectionsBody"></tbody>
+    </table>
+</div>
+
+    <!-- CREDIT SCORE -->
+  <div id="creditSection" class="section">
+      <h2>Credit Score ya Kikundi</h2>
+      <input type="number" id="creditGroupId" placeholder="Weka Group ID" />
+       <button onclick="loadCreditScore()">Pakia Credit Score</button>
+       <div id="creditResult" style="margin-top: 20px;"></div>
+   </div>
+
+   <!-- QR CODE -->
+ <div id="qrSection" class="section">
+       <h2>QR Code ya Bidhaa (Product QR Code)</h2>
+       <input type="number" id="qrProductId" placeholder="Weka Product ID" />
+       <button onclick="loadQRCode()">Pakia QR Code</button>
+       <div id="qrResult" style="margin-top: 20px; text-align: center;"></div>
+    </div>
+
+    <!-- ORDERS -->
+  <div id="ordersSection" class="section">
+      <h2>Oda (Orders)</h2>
+         <button onclick="loadOrders()">Pakia Oda</button>
+       <table>
+           <thead>
+              <tr>
+                  <th>ID</th>
+                  <th>Buyer ID</th>
+                   <th>Product ID</th>
+                   <th>Kiasi</th>
+                    <th>Jumla</th>
+                    <th>Hali</th>
+                    <th>Tarehe</th>
+                 </tr>
+            </thead>
+             <tbody id="ordersBody"></tbody>
+         </table>
+     </div>
+
+     <!-- NOTIFICATIONS -->
+  <div id="notificationsSection" class="section">
+       <h2>Taarifa (Notifications)</h2>
+          <input type="number" id="notifUserId" placeholder="Weka User ID" />
+          <button onclick="loadNotifications()">Pakia Taarifa</button>
+            <table>
+            <thead>
+               <tr>
+                  <th>ID</th>
+                  <th>User ID</th>
+                  <th>Ujumbe</th>
+                   <th>Hali</th>
+                   <th>Tarehe</th>
+                </tr>
+             </thead>
+           <tbody id="notificationsBody"></tbody>
+         </table>
+     </div>
+
+     <!-- MESSAGES -->
+<div id="messagesSection" class="section">
+    <h2>Ujumbe (Messages)</h2>
+    <button onclick="loadMessages()">Pakia Ujumbe</button>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sender ID</th>
+                <th>Subject</th>
+                <th>Body</th>
+                <th>Read</th>
+                <th>Tarehe</th>
+            </tr>
+        </thead>
+        <tbody id="messagesBody"></tbody>
+    </table>
+</div>
+ </div>
+
+
+    <script>
+        
+        // SIDEBAR NAVIGATION
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('#sidebar ul li').forEach(li => li.classList.remove('active'));
+            document.querySelectorAll('#sidebar ul li').forEach(li => {
+                if (li.getAttribute('onclick') && li.getAttribute('onclick').includes(sectionId)) {
+                    li.classList.add('active');
+                }
+            });
+        }
+
+        
+        // ROLE-BASED DASHBOARD
+        
+       function showDashboardByRole() {
+    const role = localStorage.getItem('role');  // <-- Mwanzoni kabisa!
+    
+    const setPriceForm = document.getElementById('setPriceForm');
+    if (setPriceForm) {
+        setPriceForm.style.display = (role === 'admin') ? 'block' : 'none';
+    }
+    
+    const menuItems = {
+        'admin': ['usersSection', 'contractsSection', 'groupsSection', 'membersSection', 'userGroupsSection', 'harvestsSection', 'productsSection', 'escrowSection', 'loansSection','insuranceSection','creditSection','qrSection','ordersSection','notificationsSection','farmsSection','inspectionsSection','inputLoansSection','reportsSection','pricesSection','messagesSection'],
+        'farmer': ['groupsSection', 'harvestsSection', 'productsSection','notificationsSection','inputLoansSection','pricesSection','messagesSection'],
+        'buyer': ['contractsSection', 'escrowSection','ordersSection','notificationsSection','messagesSection'],
+        'extension_officer': ['groupsSection', 'membersSection', 'harvestsSection','notificationsSection','farmsSection','inspectionsSection','inputLoansSection','pricesSection','messagesSection']
+    };
+    const allowed = menuItems[role] || [];
+    
+    document.querySelectorAll('#sidebar ul li').forEach(li => {
+        const onclickAttr = li.getAttribute('onclick');
+        if (onclickAttr) {
+            const match = onclickAttr.match(/'([^']+)'/);
+            if (match) {
+                const sectionId = match[1];
+                if (!allowed.includes(sectionId)) {
+                    li.style.display = 'none';
+                }
+            }
+        }
+    });
+    
+    if (allowed.length > 0) {
+        showSection(allowed[0]);
+    }
+    
+    updateProfile(role);
+    document.getElementById('dashboardTitle').innerText = `🌱 Kilimo Biashara - ${role.toUpperCase()}`;
+}
+
+        function updateProfile(role) {
+            const profileName = document.getElementById('profileName');
+            const profileRole = document.getElementById('profileRole');
+            const profileImage = document.getElementById('profileImage');
+            
+            if (role === 'admin') {
+                profileName.innerText = 'Admin Mkuu';
+                profileRole.innerText = 'Administrator';
+                profileImage.src = 'https://ui-avatars.com/api/?name=Admin&background=4caf50&color=fff&size=90';
+            } else if (role === 'farmer') {
+                profileName.innerText = 'Mkulima';
+                profileRole.innerText = 'Farmer';
+                profileImage.src = 'https://ui-avatars.com/api/?name=Farmer&background=8bc34a&color=fff&size=90';
+            } else if (role === 'buyer') {
+                profileName.innerText = 'Mnunuzi';
+                profileRole.innerText = 'Buyer';
+                profileImage.src = 'https://ui-avatars.com/api/?name=Buyer&background=ff9800&color=fff&size=90';
+            } else if (role === 'extension_officer') {
+                profileName.innerText = 'Afisa Ugani';
+                profileRole.innerText = 'Extension Officer';
+                profileImage.src = 'https://ui-avatars.com/api/?name=Officer&background=2196f3&color=fff&size=90';
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('role');
+            window.location.href = 'index.html';
+        }
+
+        window.onload = function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'index.html';
+            } else {
+                showDashboardByRole();
+                loadStats();
+            }
+        };
+
+    
+        // LOAD FUNCTIONS
+    
+    async function loadUsers() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/users', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const users = await response.json();
+        const tbody = document.getElementById('usersBody');
+        tbody.innerHTML = '';
+        users.forEach(user => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${user.user_id}</td>
+                    <td>${user.first_name}</td>
+                    <td>${user.last_name}</td>
+                    <td>${user.phone_number}</td>
+                    <td>${user.role}</td>
+                    <td>${user.location_district}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+      
+       async function loadContracts() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/contracts', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const contracts = await response.json();
+        const tbody = document.getElementById('contractsBody');
+        const role = localStorage.getItem('role');
+        tbody.innerHTML = '';
+        contracts.forEach(c => {
+            let actionButtons = '';
+            if (role === 'buyer' || role === 'admin') {
+                actionButtons += `<button onclick="depositEscrow(${c.contract_id})">Deposit</button>`;
+            }
+            if (role === 'admin') {
+                actionButtons += `<button onclick="releaseEscrow(${c.contract_id})">Release</button>`;
+            }
+            tbody.innerHTML += `
+                <tr>
+                    <td>${c.contract_id}</td>
+                    <td>${c.buyer_id}</td>
+                    <td>${c.group_id}</td>
+                    <td>${c.crop_type}</td>
+                    <td>${c.quantity_kg}</td>
+                    <td>${c.price_per_kg}</td>
+                    <td>${c.total_amount}</td>
+                    <td>${c.status}</td>
+                    <td>${actionButtons}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+        async function depositEscrow(contractId) {
+            const token = localStorage.getItem('token');
+            if (!token) { alert('Tafadhali ingia kwanza (Login)'); return; }
+            try {
+                const response = await fetch(`http://127.0.0.1:8000/escrow/deposit/${contractId}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                alert(data.message || JSON.stringify(data));
+                loadContracts();
+            } catch (error) { console.error('Hitilafu:', error); }
+        }
+
+        async function releaseEscrow(contractId) {
+            const token = localStorage.getItem('token');
+            if (!token) { alert('Tafadhali ingia kwanza (Login)'); return; }
+            try {
+                const response = await fetch(`http://127.0.0.1:8000/escrow/release/${contractId}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                alert(data.message || JSON.stringify(data));
+                loadContracts();
+            } catch (error) { console.error('Hitilafu:', error); }
+        }
+
+       async function loadGroups() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/groups', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const groups = await response.json();
+        const tbody = document.getElementById('groupsBody');
+        tbody.innerHTML = '';
+        groups.forEach(g => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${g.group_id}</td>
+                    <td>${g.group_name}</td>
+                    <td>${g.district}</td>
+                    <td>${g.ward}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+    async function loadMembers() {
+    const token = localStorage.getItem('token');
+    const groupId = document.getElementById('groupIdInput').value;
+    if (!groupId) { alert('Weka Group ID kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/groups/${groupId}/members`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const members = await response.json();
+        const tbody = document.getElementById('membersBody');
+        tbody.innerHTML = '';
+        members.forEach(m => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${m.user_id}</td>
+                    <td>${m.first_name}</td>
+                    <td>${m.last_name}</td>
+                    <td>${m.phone_number}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadUserGroups() {
+    const token = localStorage.getItem('token');
+    const userId = document.getElementById('userIdInput').value;
+    if (!userId) { alert('Weka User ID kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/users/${userId}/groups`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const groups = await response.json();
+        const tbody = document.getElementById('userGroupsBody');
+        tbody.innerHTML = '';
+        groups.forEach(g => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${g.group_id}</td>
+                    <td>${g.group_name}</td>
+                    <td>${g.district}</td>
+                    <td>${g.ward}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadHarvests() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/harvests', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const harvests = await response.json();
+        const tbody = document.getElementById('harvestsBody');
+        tbody.innerHTML = '';
+        harvests.forEach(h => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${h.harvest_id}</td>
+                    <td>${h.group_id}</td>
+                    <td>${h.crop_type}</td>
+                    <td>${h.quantity_kg}</td>
+                    <td>${h.quality_grade}</td>
+                    <td>${h.harvest_date}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+      async function loadProducts() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/products', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const products = await response.json();
+        const tbody = document.getElementById('productsBody');
+        tbody.innerHTML = '';
+        products.forEach(p => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${p.product_id}</td>
+                    <td>${p.group_id}</td>
+                    <td>${p.product_name}</td>
+                    <td>${p.raw_material}</td>
+                    <td>${p.quantity_produced}</td>
+                    <td>${p.unit}</td>
+                    <td>${p.production_date}</td>
+                    <td>${p.batch_number}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadEscrowTransactions() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/escrow/transactions', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const transactions = await response.json();
+        const tbody = document.getElementById('escrowBody');
+        tbody.innerHTML = '';
+        transactions.forEach(t => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${t.transaction_id}</td>
+                    <td>${t.contract_id}</td>
+                    <td>${t.amount}</td>
+                    <td>${t.transaction_type}</td>
+                    <td>${t.status}</td>
+                    <td>${t.created_at}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadStats() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/stats', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const stats = await response.json();
+        document.getElementById('statUsers').innerText = stats.users;
+        document.getElementById('statGroups').innerText = stats.groups;
+        document.getElementById('statHarvests').innerText = stats.harvests;
+        document.getElementById('statProducts').innerText = stats.products;
+    } catch (error) {
+        console.error('Hitilafu:', error);
+    }
+}
+
+async function loadLoans() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/loans', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const loans = await response.json();
+        const tbody = document.getElementById('loansBody');
+        const role = localStorage.getItem('role');
+        tbody.innerHTML = '';
+        loans.forEach(l => {
+            let actionButton = '';
+            if (role === 'admin' && l.status === 'pending') {
+                actionButton = `<button onclick="approveLoan(${l.loan_id})">Approve</button>`;
+            }
+            else if (l.status === 'approved') {
+                actionButton = `<button onclick="repayLoan(${l.loan_id})">Mark as Repaid</button>`;
+            }
+            tbody.innerHTML += `
+                <tr>
+                    <td>${l.loan_id}</td>
+                    <td>${l.group_id}</td>
+                    <td>${l.amount}</td>
+                    <td>${l.interest_rate}</td>
+                    <td>${l.duration_months}</td>
+                    <td>${l.status}</td>
+                    <td>${l.applied_at}</td>
+                    <td>${actionButton}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+// APPROVE LOAN FUNCTION
+async function approveLoan(loanId) {
+    const token = localStorage.getItem('token');
+    if (!token) { alert('Tafadhali ingia kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/loans/${loanId}/approve`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        alert(data.message || JSON.stringify(data));
+        loadLoans();
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+// REPAY LOAN FUNCTION
+async function repayLoan(loanId) {
+    const token = localStorage.getItem('token');
+    if (!token) { alert('Tafadhali ingia kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/loans/${loanId}/repay`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        alert(data.message || JSON.stringify(data));
+        loadLoans();
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+// LOAD INSURANCE FUNCTION
+async function loadInsurance() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/insurance', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const policies = await response.json();
+        const tbody = document.getElementById('insuranceBody');
+        tbody.innerHTML = '';
+        policies.forEach(p => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${p.policy_id}</td>
+                    <td>${p.group_id}</td>
+                    <td>${p.crop_type}</td>
+                    <td>${p.area_hectares}</td>
+                    <td>${p.sum_insured}</td>
+                    <td>${p.premium_amount}</td>
+                    <td>${p.status}</td>
+                    <td>${p.start_date}</td>
+                    <td>${p.end_date}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+// LOAD CREDIT SCORE FUNCTION
+async function loadCreditScore() {
+    const token = localStorage.getItem('token');
+    const groupId = document.getElementById('creditGroupId').value;
+    if (!groupId) { alert('Weka Group ID kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/groups/${groupId}/credit-score`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        document.getElementById('creditResult').innerHTML = `
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 10px;">
+                <h3>Credit Score ya Kikundi #${data.group_id}</h3>
+                <p><strong>Mavuno:</strong> ${data.harvests}</p>
+                <p><strong>Bidhaa:</strong> ${data.products}</p>
+                <p><strong>Mikopo Iliyolipwa:</strong> ${data.repaid_loans}</p>
+                <p><strong>Bima:</strong> ${data.insurance}</p>
+                <h2 style="color: #4caf50; font-size: 32px;">Score: ${data.credit_score}</h2>
+            </div>
+        `;
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+// LOAD QR CODE FUNCTION
+async function loadQRCode() {
+    const token = localStorage.getItem('token');
+    const productId = document.getElementById('qrProductId').value;
+    if (!productId) { alert('Weka Product ID kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/products/${productId}/qrcode`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const blob = await response.blob();
+        const imageUrl = URL.createObjectURL(blob);
+        document.getElementById('qrResult').innerHTML = `
+            <img src="${imageUrl}" alt="QR Code" style="width: 200px; height: 200px; border: 1px solid #ccc; padding: 10px; background: white; border-radius: 10px;" />
+            <p style="margin-top: 10px;">QR Code ya Bidhaa #${productId}</p>
+        `;
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+// LOAD ORDERS FUNCTION
+async function loadOrders() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/orders', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const orders = await response.json();
+        const tbody = document.getElementById('ordersBody');
+        const role = localStorage.getItem('role');
+        tbody.innerHTML = '';
+        orders.forEach(o => {
+            let actionButton = '';
+            if (role === 'buyer' && o.escrow_status === 'unpaid') {
+                actionButton = `<button onclick="payOrder(${o.order_id})">Pay</button>`;
+            } else if (role === 'admin' && o.escrow_status === 'paid') {
+                actionButton = `<button onclick="confirmOrder(${o.order_id})">Confirm</button>`;
+            }
+            tbody.innerHTML += `
+                <tr>
+                    <td>${o.order_id}</td>
+                    <td>${o.buyer_id}</td>
+                    <td>${o.product_id}</td>
+                    <td>${o.quantity}</td>
+                    <td>${o.total_price}</td>
+                    <td>${o.status}</td>
+                    <td>${o.escrow_status}</td>
+                    <td>${o.order_date}</td>
+                    <td>${actionButton}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadNotifications() {
+    const token = localStorage.getItem('token');
+    const userId = document.getElementById('notifUserId').value;
+    if (!userId) { alert('Weka User ID kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/notifications/${userId}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const notifs = await response.json();
+        const tbody = document.getElementById('notificationsBody');
+        tbody.innerHTML = '';
+        notifs.forEach(n => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${n.notification_id}</td>
+                    <td>${n.user_id}</td>
+                    <td>${n.message}</td>
+                    <td>${n.status}</td>
+                    <td>${n.created_at}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadFarms() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/farms', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const farms = await response.json();
+        const tbody = document.getElementById('farmsBody');
+        tbody.innerHTML = '';
+        farms.forEach(f => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${f.farm_id}</td>
+                    <td>${f.user_id}</td>
+                    <td>${f.crop_type}</td>
+                    <td>${f.size_hectares}</td>
+                    <td>${f.latitude}</td>
+                    <td>${f.longitude}</td>
+                    <td>${f.created_at}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadInspections() {
+    const token = localStorage.getItem('token');
+    const farmId = document.getElementById('inspectionFarmId').value;
+    if (!farmId) { alert('Weka Farm ID kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/farms/${farmId}/inspections`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const inspections = await response.json();
+        const tbody = document.getElementById('inspectionsBody');
+        tbody.innerHTML = '';
+        inspections.forEach(i => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${i.inspection_id}</td>
+                    <td>${i.farm_id}</td>
+                    <td>${i.officer_id}</td>
+                    <td>${i.inspection_date}</td>
+                    <td>${i.estimated_yield_kg}</td>
+                    <td>${i.image_url ? `<a href="${i.image_url}" target="_blank">Ona Picha</a>` : 'Hakuna'}</td>
+                    <td>${i.notes || ''}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadInputLoans() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/input-loans', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const loans = await response.json();
+        const tbody = document.getElementById('inputLoansBody');
+        const role = localStorage.getItem('role');
+        tbody.innerHTML = '';
+        loans.forEach(l => {
+            let actionButton = '';
+            if (role === 'admin' && l.status === 'approved') {
+                actionButton = `<button onclick="repayInputLoan(${l.input_loan_id})">Mark as Repaid</button>`;
+            }
+            tbody.innerHTML += `
+                <tr>
+                    <td>${l.input_loan_id}</td>
+                    <td>${l.group_id}</td>
+                    <td>${l.input_type}</td>
+                    <td>${l.quantity}</td>
+                    <td>${l.unit}</td>
+                    <td>${l.total_cost}</td>
+                    <td>${l.status}</td>
+                    <td>${l.applied_at}</td>
+                    <td>${actionButton}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function repayInputLoan(loanId) {
+    const token = localStorage.getItem('token');
+    if (!token) { alert('Tafadhali ingia kwanza'); return; }
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/input-loans/${loanId}/repay`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        alert(data.message || JSON.stringify(data));
+        loadInputLoans();
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+
+async function loadHarvestReport() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/reports/harvests', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        displayReport(data);
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadLoanReport() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/reports/loans', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        displayReport(data);
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+function displayReport(data) {
+    const container = document.getElementById('reportResult');
+    if (!data.data || data.data.length === 0) {
+        container.innerHTML = '<p>Hakuna data kwenye ripoti hii.</p>';
+        return;
+    }
+    let html = `<h3>Ripoti: ${data.report} (Jumla: ${data.total_records})</h3>`;
+    html += '<table><thead><tr>';
+    const keys = Object.keys(data.data[0]);
+    keys.forEach(k => html += `<th>${k}</th>`);
+    html += '</tr></thead><tbody>';
+    data.data.forEach(row => {
+        html += '<tr>';
+        keys.forEach(k => html += `<td>${row[k]}</td>`);
+        html += '</tr>';
+    });
+    html += '</tbody></table>';
+    container.innerHTML = html;
+}
+
+async function loadEscrowReport() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/reports/escrow', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        displayReport(data);
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadProductReport() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/reports/products', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        displayReport(data);
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadGroupReport() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/reports/groups', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        displayReport(data);
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadPrices() {
+    try {
+        const response = await fetch('http://127.0.0.1:8000/prices');
+        const prices = await response.json();
+        const tbody = document.getElementById('pricesBody');
+        tbody.innerHTML = '';
+        prices.forEach(p => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${p.price_id}</td>
+                    <td>${p.crop_type}</td>
+                    <td>${p.price_per_kg}</td>
+                    <td>${p.market_location}</td>
+                    <td>${p.updated_at}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function setPrice() {
+    const token = localStorage.getItem('token');
+    if (!token) { alert('Tafadhali ingia kwanza'); return; }
+    
+    const cropType = document.getElementById('priceCropType').value;
+    const pricePerKg = document.getElementById('pricePerKg').value;
+    const location = document.getElementById('priceLocation').value || 'Kilombero';
+    
+    if (!cropType || !pricePerKg) {
+        alert('Weka zao na bei');
+        return;
+    }
+    
+    try {
+        const response = await fetch('http://127.0.0.1:8000/prices/set', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                crop_type: cropType,
+                price_per_kg: parseFloat(pricePerKg),
+                market_location: location
+            })
+        });
+        const data = await response.json();
+        alert(data.message || JSON.stringify(data));
+        loadPrices();
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+
+async function loadMessages() {
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/messages', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const messages = await response.json();
+        const tbody = document.getElementById('messagesBody');
+        tbody.innerHTML = '';
+        messages.forEach(m => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${m.message_id}</td>
+                    <td>${m.sender_id}</td>
+                    <td>${m.subject}</td>
+                    <td>${m.body}</td>
+                    <td>${m.is_read ? 'Ndiyo' : 'Hapana'}</td>
+                    <td>${m.created_at}</td>
+                </tr>
+            `;
+        });
+    } catch (error) { console.error('Hitilafu:', error); }
+}
+    </script>
+</body>
+</html>
